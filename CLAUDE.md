@@ -61,7 +61,7 @@ switch-kernel            # pick a kernel; installs it, sets GRUB's default and o
   - **`lib/install-pnpm`** - Install a standalone pnpm into `PNPM_HOME`; reads no other file, so it can be piped into another user's bash
   - **`files/`** - What the system phase installs outside the home:
     - **`dkms/`** - Drivers built with DKMS, registered by a `system/` script on machines with the chip; the DKMS pacman hook rebuilds them for each installed kernel
-    - **`systemd/`** - System units, symlinked into `/etc/systemd/system` by `system/70-services`. `download-pacman-upgrades.timer` downloads pending upgrades to the pacman cache every Sunday at 07:00 (`checkupdates -d`, temporary db, no partial upgrade); `pup` installs them
+    - **`systemd/`** - System units, copied into `/etc/systemd/system` by `system/70-services` (rerun after an edit; a link into the home would not load at boot, before `/home` is mounted). `download-pacman-upgrades.timer` downloads pending upgrades to the pacman cache every Sunday at 07:00 (`checkupdates -d`, temporary db, no partial upgrade); `pup` installs them
     - **`nginx/`** - nginx sites and `http.conf` (settings for the whole http block), copied into `/etc/nginx/sites-enabled` by `system/60-nginx` (rerun after an edit)
     - **`pacman-hooks/`** - pacman hooks, installed by `system/60-grub`
     - **`containers/`** - podman settings, installed into `/etc/containers` by `system/60-podman`

@@ -1,7 +1,7 @@
 #!/bin/bash
-# Enable the system services, and link and enable the units in files/systemd/
+# Enable the system services, and copy and enable the units in files/systemd/
 # (download-pacman-upgrades.timer: weekly download of pending upgrades so
-# pup only has to install them).
+# pup only has to install them). Rerun after editing a unit.
 set -euo pipefail
 
 # The old setup linked these package units into /etc/systemd/system, which
@@ -13,8 +13,12 @@ for unit in NetworkManager.service bluetooth.service; do
 	fi
 done
 
+# Units are copied, not linked: /home is mounted after systemd loads its units
+# at boot, so a link into the repo fails to load and the timer never runs.
+# This removes links from the earlier setup, the enablement links included.
+sudo find /etc/systemd/system -lname "$PWD/files/systemd/*" -delete
 for unit in download-pacman-upgrades.service download-pacman-upgrades.timer; do
-	sudo ln -sf "$PWD/files/systemd/$unit" "/etc/systemd/system/$unit"
+	sudo install -m 644 "files/systemd/$unit" "/etc/systemd/system/$unit"
 done
 sudo systemctl daemon-reload
 sudo systemctl enable --now \
