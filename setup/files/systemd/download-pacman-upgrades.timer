@@ -2,7 +2,7 @@
 Description=Weekly download of pending pacman upgrades
 
 [Timer]
-OnCalendar=Sun 15:00
+OnCalendar=Sun 07:00
 Persistent=true
 
 [Install]
