@@ -1,54 +1,54 @@
 Host *
 	AddKeysToAgent yes
 
-host production
-hostname 54.217.170.19
+Host home
+IdentityFile ~/.ssh/id_ed25519
+HostName 82.183.5.130
 
-host staging
-hostname 18.197.233.168
-User ludwig
+Host staging
+  HostName i-0398d175deb60384d
+  User ludwig
+  ProxyCommand sh -c 'aws ec2-instance-connect send-ssh-public-key --instance-id %h --instance-os-user %r --ssh-public-key file://$HOME/.ssh/legacy_ed25519.pub --profile legacy-staging --region eu-central-1 >/dev/null && aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters portNumber=%p --profile legacy-staging --region eu-central-1'
 
-host old-staging
-hostname 18.197.10.147
-User ludwig
+Host production
+  HostName i-0ecee53ef546b5988
+  User ludwig
+  ProxyCommand sh -c 'aws ec2-instance-connect send-ssh-public-key --instance-id %h --instance-os-user %r --ssh-public-key file://$HOME/.ssh/legacy_ed25519.pub --profile legacy-production --region eu-west-1 >/dev/null && aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters portNumber=%p --profile legacy-production --region eu-west-1'
 
-host admin
-hostname 54.170.69.157
-User ludwig
+Host scripts
+  HostName i-0402be9bc90e06cf3
+  User ludwig
+  ProxyCommand sh -c 'aws ec2-instance-connect send-ssh-public-key --instance-id %h --instance-os-user %r --ssh-public-key file://$HOME/.ssh/legacy_ed25519.pub --profile legacy-scripts --region eu-west-1 >/dev/null && aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters portNumber=%p --profile legacy-scripts --region eu-west-1'
 
-host pi
-hostname 31.211.237.135
+Host admin
+  HostName i-0a30e8cf950189da7
+  User ludwig
+  ProxyCommand sh -c 'aws ec2-instance-connect send-ssh-public-key --instance-id %h --instance-os-user %r --ssh-public-key file://$HOME/.ssh/legacy_ed25519.pub --profile legacy-admin --region eu-west-1 >/dev/null && aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters portNumber=%p --profile legacy-admin --region eu-west-1'
 
-host oldproduction
-hostname 34.251.89.186
-User ludwig
+Host staging production scripts admin
+  IdentityFile ~/.ssh/legacy_ed25519
+  IdentitiesOnly yes
+  ServerAliveInterval 30
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%r@%h
+  ControlPersist 10m
 
-host officepi
-hostname 192.168.1.132
-# User pi
 
-host piserver
-hostname 192.168.1.215
-# User pi
+# host production
+# hostname 54.217.170.19
 
-Host staging-bff
-Hostname 52.58.104.72
-User ludwig
+# host staging
+# hostname 18.197.233.168
+# User ludwig
 
-Host lekhuset
-Hostname ssh.lekhuset.info
-User lekhuset.info
-
-Host gaius-test
-Hostname ec2-34-240-195-150.eu-west-1.compute.amazonaws.com
+# host admin
+# hostname 54.170.69.157
+# User ludwig
 
 Host demo
 HostName 51.21.108.163
 User ludwig
 
-Host scripts
-HostName 34.251.89.186
-User ludwig
-
-Host home
-HostName 82.183.5.130
+# Host scripts
+# HostName 34.251.89.186
+# User ludwig
