@@ -24,7 +24,5 @@ export COPILOT_HOME="$XDG_CONFIG_HOME"/copilot
 export GOPATH="$XDG_DATA_HOME"/go
 export GOMODCACHE="$XDG_CACHE_HOME"/go/mod
 
-# AWS configuration
-
 # Misc
 TRIAL_PERIOD_IN_DAYS=3000
