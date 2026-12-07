@@ -128,6 +128,7 @@ def create_recognizer():
         decoder=str(MODEL_DIR / "decoder.int8.onnx"),
         joiner=str(MODEL_DIR / "joiner.int8.onnx"),
         num_threads=THREADS,
+        # the only decoding sherpa-onnx offers for NeMo streaming models, so no hotword boosting
         decoding_method="greedy_search",
         enable_endpoint_detection=True,
         rule1_min_trailing_silence=1.5,

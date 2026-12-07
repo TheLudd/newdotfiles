@@ -9,6 +9,12 @@
 # machine, with the label `arch`. Never add a public repository: pull requests
 # from forks would run their code here.
 # Needs the caller's gh login (admin rights on the repo) and sudo.
+# Workflows for these runners use `runs-on: [self-hosted, arch]`,
+# actions/setup-node with `node-version-file: package.json` and no `cache:`
+# (the node and pnpm caches are shared and stay), and plain
+# `pnpm install --frozen-lockfile` (no pnpm/action-setup). Services come up with
+# `podman compose -f <file> up -d`; health checks are not applied, so a job waits
+# for a service itself.
 set -euo pipefail
 user=gh-runner
 home=/var/lib/$user
