@@ -1,0 +1,6 @@
+#!/bin/bash
+# reboot-needed and the pacman hook that runs it after every transaction, so
+# pup and pacman -Syu say when a reboot is needed and dwmblocks shows 🔄.
+set -euo pipefail
+sudo install -m 755 lib/reboot-needed /usr/local/bin/reboot-needed
+sudo install -Dm 644 files/pacman-hooks/99-reboot-needed.hook /etc/pacman.d/hooks/99-reboot-needed.hook

@@ -1,0 +1,13 @@
+# After every transaction, print what needs a reboot (reboot-needed) and
+# refresh the dwmblocks reboot block (signal 5).
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Target = *
+
+[Action]
+Description = Checking whether a reboot is needed
+When = PostTransaction
+Exec = /bin/sh -c 'pkill -RTMIN+5 dwmblocks; /usr/local/bin/reboot-needed | sed "s/^/reboot needed: /"; true'

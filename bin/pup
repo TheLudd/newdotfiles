@@ -4,3 +4,6 @@ check-pacman-upgrades
 if systemctl cat launcher.kolide-k2.service >/dev/null 2>&1; then
 	sudo systemctl restart launcher.kolide-k2.service
 fi
+# restart services that still run deleted libraries; the pacman hook has
+# already said whether a reboot is needed (reboot-needed)
+sudo checkservices

@@ -37,6 +37,7 @@ switch-kernel            # pick a kernel; installs it, sets GRUB's default and o
 ```
 `pacman -S` / `paru -S` without recording is for trying things out; `pkg-sync` cleans that drift up later.
 
+
 ## Architecture
 
 ### Directory Structure
@@ -63,7 +64,7 @@ switch-kernel            # pick a kernel; installs it, sets GRUB's default and o
     - **`dkms/`** - Drivers built with DKMS, registered by a `system/` script on machines with the chip; the DKMS pacman hook rebuilds them for each installed kernel
     - **`systemd/`** - System units, copied into `/etc/systemd/system` by `system/70-services` (rerun after an edit; a link into the home would not load at boot, before `/home` is mounted). `download-pacman-upgrades.timer` downloads pending upgrades to the pacman cache every Sunday at 07:00 (`checkupdates -d`, temporary db, no partial upgrade); `pup` installs them
     - **`nginx/`** - nginx sites and `http.conf` (settings for the whole http block), copied into `/etc/nginx/sites-enabled` by `system/60-nginx` (rerun after an edit)
-    - **`pacman-hooks/`** - pacman hooks, installed by `system/60-grub`
+    - **`pacman-hooks/`** - pacman hooks, each installed by the `system/` script of its feature
     - **`containers/`** - podman settings, installed into `/etc/containers` by `system/60-podman`
     - **`mkinitcpio/`** - initramfs hooks, installed into `/etc/mkinitcpio.conf.d` by `system/60-mkinitcpio`, which rebuilds the images when they change. `keyboard` comes before `autodetect`, so every keyboard driver is in the image and the LUKS prompt has a working keyboard whatever was loaded at build time (the Varmilo poses as an Apple keyboard and needs `hid_apple`)
     - **`modprobe/`** - Kernel module settings, installed into `/etc/modprobe.d` by `system/60-modprobe`. `no-watchdog.conf` blacklists the chipset hardware watchdog, which systemd-shutdown otherwise arms and the kernel answers with "watchdog did not stop!" on every shutdown

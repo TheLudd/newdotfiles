@@ -1,0 +1,27 @@
+#!/bin/bash
+# Usage: reboot-needed [bar]
+# Lists what was upgraded since boot that only takes effect after a reboot: the
+# running kernel (pacman removes its modules folder when it upgrades it) and the
+# packages loaded at boot. Exits 1 when nothing needs a reboot.
+# `bar` prints 🔄 for dwmblocks (signal 5) instead of the list.
+# Installed into /usr/local/bin by system/60-reboot-needed, together with the
+# pacman hook that runs it after every transaction and signals dwmblocks.
+
+boot_packages='systemd|glibc|linux-firmware|.*-ucode|mesa|nvidia-utils|xorg-server|dbus|dbus-broker'
+
+reasons() {
+	[[ -d /usr/lib/modules/$(uname -r) ]] || echo "kernel $(uname -r) was replaced"
+	local boot
+	boot=$(date -d "$(uptime -s)" +%Y-%m-%dT%H:%M:%S)
+	awk -v boot="[$boot" -v pkgs="^($boot_packages)$" \
+		'$0 > boot && $2 == "[ALPM]" && $3 == "upgraded" && $4 ~ pkgs { print $4 " was upgraded" }' \
+		/var/log/pacman.log | sort -u
+}
+
+out=$(reasons)
+[[ -n $out ]] || exit 1
+if [[ $1 == bar ]]; then
+	echo 🔄
+else
+	echo "$out"
+fi
