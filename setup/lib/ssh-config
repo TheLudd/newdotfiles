@@ -2,6 +2,7 @@ Host *
 	AddKeysToAgent yes
 
 Host home
+SendEnv COLORTERM
 IdentityFile ~/.ssh/id_ed25519
 HostName 82.183.5.130
 
