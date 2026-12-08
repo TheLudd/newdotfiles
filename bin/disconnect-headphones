@@ -1,0 +1,7 @@
+#!/bin/bash
+# Disconnects the connected bluetooth audio devices (headsets, headphones, speakers); other devices stay connected.
+bluetoothctl devices Connected | awk '/^Device/ {print $2}' | while read -r mac; do
+	if bluetoothctl info "$mac" | grep -q 'Icon: audio-'; then
+		bluetoothctl disconnect "$mac"
+	fi
+done
