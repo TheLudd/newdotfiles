@@ -168,7 +168,6 @@ class Dictation:
 def run_microphone():
     import sounddevice as sd
 
-    PID_FILE.write_text(str(os.getpid()))
     stopping = False
 
     def stop(*_):
@@ -215,13 +214,15 @@ def begin():
         sys.exit(f"dictation-stream: model missing, run: dictation-stream install-model")
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(LOG_FILE, "ab") as log:
-        subprocess.Popen(
+        process = subprocess.Popen(
             [sys.executable, __file__, "run"],
             stdin=subprocess.DEVNULL,
             stdout=log,
             stderr=log,
             start_new_session=True,
         )
+    # written here, not by the child, so status is true as soon as begin returns
+    PID_FILE.write_text(str(process.pid))
 
 
 def end():

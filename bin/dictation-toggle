@@ -5,7 +5,6 @@ if dictation-stream status; then
     dictation-stream end
 else
     dictation-stream begin
-    sleep 0.2
 fi
 
 # Signal dwmblocks to update dictation status
