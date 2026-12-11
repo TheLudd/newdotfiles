@@ -98,9 +98,18 @@ else
 	cat $bodyFile
 
 	gh pr create -B $base $reviewerArgs -t "$title" --body-file $bodyFile
-	if [[ $base == master ]]; then
-		gh pr merge --auto -r
+
+	if [[ $base != master ]]; then
+		chain=`gh pr view --json number -q .number`
+		branch=$base
+		while [[ $branch != master ]]; do
+			read number branch < <(gh pr view $branch --json number,baseRefName -q '"\(.number) \(.baseRefName)"')
+			chain="$number $chain"
+		done
+		gh stack link $chain
 	fi
+
+	gh pr merge --auto -r
 
 	rm $tmpFile $bodyFile
 fi
