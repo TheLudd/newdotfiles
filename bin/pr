@@ -98,7 +98,9 @@ else
 	cat $bodyFile
 
 	gh pr create -B $base $reviewerArgs -t "$title" --body-file $bodyFile
-	gh pr merge --auto -r
+	if [[ $base == master ]]; then
+		gh pr merge --auto -r
+	fi
 
 	rm $tmpFile $bodyFile
 fi
