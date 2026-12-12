@@ -12,7 +12,7 @@ Each stage writes one markdown file to `~/code/plans/<worktree>/<project>/<featu
 - `<feature>`: lower-case, dash-separated slug
 - files: `ideate.md`, `shape.md`, `plan.md`
 
-Create the folder if missing. Each stage reads only the artifact of the stage before it.
+Create the folder if missing. Each stage reads the artifacts of the stages before it. An artifact builds on the earlier ones and does not restate them.
 
 ## Commits
 

@@ -12,7 +12,7 @@ Read `../pipeline/rules.md` first. Its artifact, gate, focus and writing rules a
 
 ## Input
 
-Read `shape.md` of the feature.
+Read `shape.md` of the feature, and `ideate.md` for the problem and the rules the shape builds on.
 
 - Feature given as an argument: use that folder.
 - Nothing given: list the features of the current project across all plans worktrees and ask which.
