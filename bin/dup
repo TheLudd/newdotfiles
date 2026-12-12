@@ -1,4 +1,10 @@
 #!/bin/zsh
-docker ps -q | xargs -r docker stop
-docker ps -aq | xargs -r docker rm
-docker compose up -d --no-build
+# dup - starts the compose services of the current project with its engine
+# (see compose-engine) after removing every container of both docker and podman,
+# so no other project holds the ports. Rootless podman only sees this user's
+# containers, so the CI runner's are left alone.
+for engine in docker podman; do
+  $engine ps -q | xargs -r $engine stop
+  $engine ps -aq | xargs -r $engine rm
+done
+$(compose-engine) compose up -d --no-build

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# compose-engine - prints the container engine of the current project: podman when
+# its tracked files run `podman compose` (gaius checks its containers with podman),
+# docker otherwise. Used by dup and dov.
+if git grep -q 'podman compose' 2>/dev/null; then
+  echo podman
+else
+  echo docker
+fi
