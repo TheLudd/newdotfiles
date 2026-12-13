@@ -6,4 +6,5 @@ if systemctl cat launcher.kolide-k2.service >/dev/null 2>&1; then
 fi
 # restart services that still run deleted libraries; the pacman hook has
 # already said whether a reboot is needed (reboot-needed)
-sudo checkservices
+# sudo drops EDITOR, and without it pacdiff falls back to vim -d
+sudo EDITOR="$EDITOR" checkservices
