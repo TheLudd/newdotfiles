@@ -1,0 +1,23 @@
+# AdGuard Home's settings, installed by units/adguardhome/system as
+# /var/lib/adguardhome/AdGuardHome.yaml. Settings not named here take
+# AdGuard Home's defaults, which include the AdGuard DNS filter. A change made
+# in the web interface is undone by the next run of the unit: make it here.
+schema_version: 35
+# No users: the web interface needs no login. It is reachable from the home
+# network only, since the router forwards ports 80 and 443 alone.
+users: []
+http:
+  # Not 3000, which dev servers take, nor 80, which nginx has
+  address: 0.0.0.0:8053
+dns:
+  bind_hosts:
+    - 0.0.0.0
+  port: 53
+  upstream_dns:
+    - https://dns.quad9.net/dns-query
+  bootstrap_dns:
+    - 9.9.9.10
+    - 149.112.112.10
+  # The default limits each /24 to 20 queries a second, which the whole home
+  # network shares
+  ratelimit: 0

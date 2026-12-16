@@ -1,0 +1,15 @@
+#!/bin/bash
+# AdGuard Home: a DNS server on port 53 that answers ad and tracker domains
+# with nothing and passes the rest upstream. Devices opt in by using this
+# machine as their DNS server; the router keeps handing out its own, so a
+# device that does nothing is not filtered. Its settings are
+# units/adguardhome/adguardhome.yaml; the web interface (query log, stats) is
+# at port 8053.
+set -euo pipefail
+command -v adguardhome >/dev/null || { echo "adguardhome is not installed: run system/10-packages first" >&2; exit 1; }
+
+# systemd only makes the state directory at the first start, which comes after the config file
+sudo install -d -m 750 -o adguardhome -g adguardhome /var/lib/adguardhome
+sudo install -m 640 -o adguardhome -g adguardhome units/adguardhome/adguardhome.yaml /var/lib/adguardhome/AdGuardHome.yaml
+sudo systemctl enable adguardhome.service
+sudo systemctl restart adguardhome.service

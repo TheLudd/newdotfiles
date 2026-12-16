@@ -1,4 +1,5 @@
 # Machines that host services
 github-runner
 sshd
+adguardhome
 public-sites
