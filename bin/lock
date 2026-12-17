@@ -1,6 +1,9 @@
 #!/bin/sh
 # Locks the screen with slock and blanks it after 1 minute idle while locked,
-# then restores the normal blanking from screen-timeout.
+# then restores the normal blanking from screen-timeout. Started by Mod+q and
+# by xss-lock (before suspend and when the screen blanks on idle); does
+# nothing when already locked, since that blanking starts it again.
+pgrep -x slock >/dev/null && exit 0
 xset s 60 60
 slock
 screen-timeout

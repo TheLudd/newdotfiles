@@ -36,6 +36,8 @@ autorandr --detected | xargs autorandr --load
 
 # screen blanking follows the power state (never on external power)
 screen-timeout-watch &
+# locks before suspend (closing the lid) and when the screen blanks on idle
+xss-lock -- lock &
 
 picom -f &
 feh --no-fehbg --bg-fill /usr/share/backgrounds/archlinux/simple.png &
