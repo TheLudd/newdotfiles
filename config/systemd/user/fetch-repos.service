@@ -3,5 +3,11 @@ Description=Fetch the remotes of the repos in the dwmblocks repo status
 
 [Service]
 Type=oneshot
-ExecStartPre=/usr/bin/nm-online -q -t 600
 ExecStart=%h/bin/repo-status fetch
+# No nm-online: at resume it reports the state from before the suspend, so
+# the job would run offline. Retrying the job itself waits for a network that
+# can reach its servers: 30s after the first failure, growing to 15min.
+Restart=on-failure
+RestartSec=30s
+RestartSteps=5
+RestartMaxDelaySec=15min

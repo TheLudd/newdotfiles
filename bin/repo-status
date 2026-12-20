@@ -42,16 +42,18 @@ status() {
 	((${#out[@]})) && echo "${out[*]}"
 }
 
+# Fails when any fetch fails, so fetch-repos.service retries
 fetch() {
-	local repo icon dir
+	local repo icon dir failed=0
 	for repo in "${repos[@]}"; do
 		read -r icon dir <<<"$repo"
-		[[ -d $dir/.git ]] && git -C "$dir" fetch --all --quiet
+		[[ -d $dir/.git ]] && { git -C "$dir" fetch --all --quiet || failed=1; }
 	done
+	return $failed
 }
 
 case ${1:-} in
-fetch) fetch ;;
+fetch) fetch || exit 1 ;;
 '') status ;;
 *) echo "Usage: repo-status [fetch]" >&2; exit 1 ;;
 esac
