@@ -3,5 +3,5 @@ $HOME/bin/calculate-sound
 
 pactl subscribe | grep --line-buffered -E "change.*(sink|source|server|card)" | while read -r line; do
    $HOME/bin/calculate-sound
-   kill -40 $(pidof dwmblocks)
+   pkill -RTMIN+6 -u "$USER" -x dwmblocks
 done

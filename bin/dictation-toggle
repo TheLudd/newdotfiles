@@ -8,4 +8,4 @@ else
 fi
 
 # Signal dwmblocks to update dictation status
-pkill -RTMIN+7 dwmblocks
+pkill -RTMIN+7 -u "$USER" -x dwmblocks

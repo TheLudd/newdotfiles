@@ -18,4 +18,4 @@ fi
 rm "$errors"
 
 printf '%s\n%s\n' "$repo" "$aur" | sed '/^$/d; /\[ignored\]/d' | wc -l > "$cache"
-pkill -RTMIN+3 dwmblocks || true
+pkill -RTMIN+3 -u "$USER" -x dwmblocks || true

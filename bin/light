@@ -34,4 +34,4 @@ fi
 
 echo $newValue > $target
 
-kill -36 $(pidof dwmblocks)
+pkill -RTMIN+2 -u "$USER" -x dwmblocks

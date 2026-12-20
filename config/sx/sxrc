@@ -60,7 +60,7 @@ function initPackageCount {
     do
         sleep 2
     done
-    kill -37 $(pidof dwmblocks)
+    pkill -RTMIN+3 -u "$USER" -x dwmblocks
 }
 
 initPackageCount &
@@ -72,7 +72,7 @@ do
     dwmkill=$?
 done
 
-kill -SIGHUP $(pidof dwmblocks)
+pkill -HUP -u "$USER" -x dwmblocks
 
 # Stop what was started above; anything that does not talk to X (the
 # screen-timeout watcher) would otherwise outlive the session and still claim
