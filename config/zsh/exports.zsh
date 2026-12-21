@@ -23,6 +23,7 @@ export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
 export COPILOT_HOME="$XDG_CONFIG_HOME"/copilot
 export GOPATH="$XDG_DATA_HOME"/go
 export GOMODCACHE="$XDG_CACHE_HOME"/go/mod
+export NX_TUI=false
 
 # Misc
 export TRIAL_PERIOD_IN_DAYS=3000
