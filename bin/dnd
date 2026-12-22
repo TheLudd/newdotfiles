@@ -1,0 +1,58 @@
+#!/bin/bash
+# Do not disturb for this computer and the phone.
+#   dnd [toggle | on | off]  pause or resume notifications on both
+#   dnd status               print an icon while paused (dwmblocks)
+#   dnd phone [topic]        print the phone's ntfy topic, creating or setting it
+#
+# The phone subscribes to the topic in the ntfy app, and an automation there
+# turns its Do Not Disturb on at the message dnd=true and off at dnd=false.
+# Whoever knows the topic can send to it, so it is kept out of the repo.
+# Without a topic only this computer is paused.
+set -euo pipefail
+
+topic_file="${XDG_CONFIG_HOME:-$HOME/.config}/dnd/topic"
+block_signal=9
+
+is_paused() { [[ $(dunstctl is-paused) == true ]]; }
+
+tell_phone() {
+	[[ -f $topic_file ]] || return 0
+	# high priority wakes a sleeping phone
+	curl -fsS --max-time 10 --retry 2 -H "Priority: high" -d "dnd=$1" \
+		"https://ntfy.sh/$(<"$topic_file")" >/dev/null ||
+		notify-send --app-name=dnd --urgency=critical "Phone not reached" \
+			"Its Do Not Disturb is unchanged (wanted: $1)"
+}
+
+# set_dnd <true|false>
+set_dnd() {
+	dunstctl set-paused "$1"
+	pkill -u "$UID" -RTMIN+"$block_signal" -x dwmblocks || true
+	tell_phone "$1"
+}
+
+save_topic() {
+	mkdir -p "$(dirname "$topic_file")"
+	(umask 077 && echo "$1" >"$topic_file")
+}
+
+phone_topic() {
+	if [[ -n ${1:-} ]]; then
+		save_topic "$1"
+	elif [[ ! -f $topic_file ]]; then
+		save_topic "dnd-$(openssl rand -hex 16)"
+	fi
+	cat "$topic_file"
+}
+
+case ${1:-toggle} in
+on) set_dnd true ;;
+off) set_dnd false ;;
+toggle) if is_paused; then set_dnd false; else set_dnd true; fi ;;
+status) if is_paused; then echo "🔕"; fi ;;
+phone) phone_topic "${2:-}" ;;
+*)
+	echo "usage: dnd [toggle | on | off | status | phone [topic]]" >&2
+	exit 1
+	;;
+esac

@@ -429,3 +429,8 @@
 #    set_stack_tag = "volume"
 #
 # vim: ft=cfg
+
+# dnd's own errors show while it has paused everything else
+[dnd]
+    appname = dnd
+    override_pause_level = 100
