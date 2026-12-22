@@ -95,6 +95,7 @@
     ]
   },
   "effortLevel": "high",
+  "model": "opus",
   "tui": "fullscreen",
   "theme": "dark",
   "editorMode": "vim",
