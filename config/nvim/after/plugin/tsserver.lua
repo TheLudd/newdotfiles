@@ -37,9 +37,20 @@ vim.lsp.enable('tsc')
 -- nvim ignores the server's interFileDependencies: a change in one file never re-pulls the diagnostics
 -- of the files importing it. Re-pull them for the other visible buffers on every change,
 -- and for a hidden buffer when it is shown again.
-local function tsc_client_id(bufnr)
-  local client = vim.lsp.get_clients({ bufnr = bufnr, name = 'tsc' })[1]
-  return client and client.id
+local function pull_diagnostics(client, bufnr)
+  if not client:supports_method('textDocument/diagnostic', bufnr) then
+    return
+  end
+  -- nvim keeps diagnostics per identifier: without the server's own, they would show up twice.
+  local provider = client.server_capabilities.diagnosticProvider
+  client:request('textDocument/diagnostic', {
+    identifier = provider and provider.identifier,
+    textDocument = vim.lsp.util.make_text_document_params(bufnr),
+  }, nil, bufnr)
+end
+
+local function is_visible(bufnr)
+  return #vim.fn.win_findbuf(bufnr) > 0
 end
 
 vim.api.nvim_create_autocmd('LspNotify', {
@@ -53,8 +64,8 @@ vim.api.nvim_create_autocmd('LspNotify', {
       return
     end
     for bufnr in pairs(client.attached_buffers) do
-      if bufnr ~= event.buf then
-        vim.lsp.diagnostic._refresh(bufnr, client.id, true)
+      if bufnr ~= event.buf and is_visible(bufnr) then
+        pull_diagnostics(client, bufnr)
       end
     end
   end,
@@ -62,9 +73,9 @@ vim.api.nvim_create_autocmd('LspNotify', {
 
 vim.api.nvim_create_autocmd('BufEnter', {
   callback = function(event)
-    local client_id = tsc_client_id(event.buf)
-    if client_id then
-      vim.lsp.diagnostic._refresh(event.buf, client_id)
+    local client = vim.lsp.get_clients({ bufnr = event.buf, name = 'tsc' })[1]
+    if client then
+      pull_diagnostics(client, event.buf)
     end
   end,
 })
